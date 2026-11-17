@@ -1,0 +1,13 @@
+<!doctype html>
+<iframe id="f" src="https://www.account.ford.com/etc/fd/fma/sguid.html"></iframe>
+<script>
+document.getElementById('f').onload = function () {
+  this.contentWindow.postMessage(JSON.stringify({
+    action: "addGUID",
+    app_ID: "5a7364a4-f0af-48b3-a77e-a6868ad07a37",
+    guestUserGuid: "6dcd7bbf-252e-324c-9565-26f21d918c2c",
+    gdprConsentRequired: false,
+    userCookiePreferences: {}
+  }), "*");
+};
+</script>
