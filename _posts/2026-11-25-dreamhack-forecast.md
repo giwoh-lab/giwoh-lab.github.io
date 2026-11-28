@@ -250,7 +250,7 @@ The content of the `.sql` file is executed with `sql.raw(stmt)`, so if the conte
 How to read the file `/flag.txt`?
 
 I found a great attack that uses symbolic links in the operating system and file compression.
- [zip symlink attack](http://blogs.night-wolf.io/zip-symlink-attack)
+ [zip symlink attack](https://blogs.night-wolf.io/zip-symlink-attack)
  [hackmd note](https://hackmd.io/@Nightcore/H1TtxG9YT)
  If we upload a `.sql` file which is a symbolic link to `/flag.txt` -> the content of the `.sql` file is the content of `/flag.txt`.
  `tar` keeps the symlink entry when it extracts, and `readMigrationFiles()` uses `fs.readFileSync()`, which follows the link.
