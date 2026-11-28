@@ -1,6 +1,6 @@
 ---
 title: "Hack The Box: Offlinea"
-date: 2026-11-28 12:00:00 +0700
+date: 2026-11-23 12:00:00 +0700
 categories: [CTF Writeup, Web]
 tags: [Hack The Box, PHP, Flask, SSRF, JWT]
 image:
