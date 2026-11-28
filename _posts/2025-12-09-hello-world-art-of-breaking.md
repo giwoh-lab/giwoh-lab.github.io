@@ -10,7 +10,7 @@ image:
 
 ## Welcome
 
-My name is **Hoang**, though in the CTF trenches, I go by **Vivisect0r**. I currently focus: offensive security and penetration testing.
+My name is **Hoang**, though in the CTF trenches, I go by **vivixect0r**. I currently focus: offensive security and penetration testing.
 
 ---
 
