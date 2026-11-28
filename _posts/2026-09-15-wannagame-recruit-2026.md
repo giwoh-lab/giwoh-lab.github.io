@@ -7,11 +7,11 @@ tags: [CTF]
 Mình vừa tham gia giải WannaGame Recruit 2026, mình có giải được 3 bài, trong đó có 2 bài web và 1 bài misc(**Hachimi, Hachimi revenge, README**). Khi kết thúc giải thì mình cũng có giải thêm 2 bài web(**Hachimi fixed, Hachimi revenge fixed**).
 
 # **Hachimi**
-![Screenshot 2026-09-13 at 06.59.17](https://hackmd.io/_uploads/By7_wDQYfl.png)
+![Screenshot 2026-09-13 at 06.59.17](/assets/img/wannagame-recruit-2026/01_By7_wDQYfl.png)
 
 Sau khi đọc sơ qua source code trong file  `app/src/routes/admin.tsx` thì challenge này thì nếu mình đăng nhập được vào trang `admin` thì sẽ trả ra cho mình flag.
 Để vào được vào được trang admin thì mình phải vượt qua được hàm `verifyToken`
-![image](https://hackmd.io/_uploads/SJPdoP7tzg.png)
+![image](/assets/img/wannagame-recruit-2026/02_SJPdoP7tzg.png)
 
 
 Lúc đầu khi check qua source code thì mình trong folder `secrets` có để 2 file là key(private key) và key.pub(public key), thì mình nghĩ là key này là key thật trên server nên mình mới viết 1 script để sign token, vì server sẽ parse cookie, gọi verifyToken(token), giải mã JWT payload và lấy trường payload.username.
@@ -71,12 +71,12 @@ Sau khi test thay cookie(bằng burpsuite) của mình bằng cookie chạy từ
 
 Mình chuyển sang hướng khác, đọc lại source code thì mình mới để ý rằng trong `app/src/utils/data.ts`, ban đầu `const users = new Map<number, User>()` hoàn toàn rỗng và không hề có tài khoản admin -> sẽ chưa có tài khoản admin trên server, đồng thời /register không hề chặn việc đăng ký username "admin" -> khi mình đăng nhập account với tên là admin thì `payload.username` trong token sẽ là admin.
 Thì mình tạo tài khoản với username là admin, sau đó đăng nhập vào rồi vào trang /admin
-![Screenshot 2026-09-13 at 07.58.36](https://hackmd.io/_uploads/B1Caru7KMg.png)
+![Screenshot 2026-09-13 at 07.58.36](/assets/img/wannagame-recruit-2026/03_B1Caru7KMg.png)
 
 # **Hachimi Revenge**
-![Screenshot 2026-09-13 at 08.01.50](https://hackmd.io/_uploads/HyQELdmFGe.png)
+![Screenshot 2026-09-13 at 08.01.50](/assets/img/wannagame-recruit-2026/04_HyQELdmFGe.png)
 Mới đầu đọc qua thì mình thấy bài này và bài hachimi y chang nhau. Mình vẫn thấy 2 key, đương nhiên mình sẽ không exploit theo cách đấy. nên mình chạy thử lệnh để tìm sự khác biệt giữa 2 bài.
-![Screenshot 2026-09-13 at 08.07.40](https://hackmd.io/_uploads/By9_wu7Ffx.png)
+![Screenshot 2026-09-13 at 08.07.40](/assets/img/wannagame-recruit-2026/05_By9_wu7Ffx.png)
 > `Object.hasOwn(object, property)`
 > * Trả về true: Nếu thuộc tính đó do chính object sở hữu trực tiếp.
 > * Trả về false: Nếu thuộc tính không tồn tại, hoặc là thuộc tính kế thừa từ prototype.
@@ -86,13 +86,13 @@ Mới đầu đọc qua thì mình thấy bài này và bài hachimi y chang nha
 
 Thì mình nghĩ có check thêm cái này cũng không quan trọng, vì dù có là key thật, sign token xong thì username nó vẫn là thuộc tính trong payload(cách này không exploit được).
 Nên mình vẫn làm theo bài ở trên là đăng kí tài khoản với username là admin và đăng nhập vào rồi vào trang /admin
-![Screenshot 2026-09-13 at 08.19.14](https://hackmd.io/_uploads/BJfUqO7FMx.png)
+![Screenshot 2026-09-13 at 08.19.14](/assets/img/wannagame-recruit-2026/06_BJfUqO7FMx.png)
 
 
 Theo mình nghĩ, ở bài này tác giả tưởng rằng ở bài Hachimi, người chơi đã dùng Prototype Pollution để chèn `Object.prototype.username = "admin"` (nếu inject qua prototype thì `Object.hasOwn(payload, 'username')` sẽ trả về `false`). Vì vậy tác giả thêm Object.hasOwn nhằm vá lỗi Prototype Pollution
 
 # **README**
-![Screenshot 2026-09-13 at 08.28.46](https://hackmd.io/_uploads/S1wv3d7tGe.png)
+![Screenshot 2026-09-13 at 08.28.46](/assets/img/wannagame-recruit-2026/07_S1wv3d7tGe.png)
 [https://www.youtube.com/watch?v=MJXCseh9sns](https://)
 challenge này cho mình 1 cái link yt như trên và kêu mình tìm gì đó. Khi mình bấm vào xem thì được một video với mã QR thay đổi liên tục.
 Khi nhìn thấy đó là QR thứ mình nghĩ duy nhất đến chính là scan nó, nhưng mà nó thay đổi quá nhanh, mình có thử pause lại một đoạn để scan thử nhưng không ra gì cả (mình có thử tăng chất lượng video lên rồi nhưng vẫn không được).
@@ -105,13 +105,13 @@ vào đây thì sẽ cho mình thử một trang web: [https://decimen.app/](htt
 sau đó mình dùng điện thoại vào trang web này rồi vào receive để scan.
 
 sau khi scan xong thì mình sẽ nhận được tấm ảnh như sau
-![Screenshot 2026-09-13 at 09.10.16-200x430](https://hackmd.io/_uploads/ryatDF7YGg.png)
+![Screenshot 2026-09-13 at 09.10.16-200x430](/assets/img/wannagame-recruit-2026/08_ryatDF7YGg.png)
 
 # **Hachimi fixed**
-![Screenshot 2026-09-13 at 22.23.53](https://hackmd.io/_uploads/Hk-meBVFfe.png)
+![Screenshot 2026-09-13 at 22.23.53](/assets/img/wannagame-recruit-2026/09_Hk-meBVFfe.png)
 
 mình có thử chạy lệnh diff để xem thử bài này và bài hachimi ở phía trên có gì khác không
-![Screenshot 2026-09-13 at 22.27.07](https://hackmd.io/_uploads/Sy9GWr4YGe.png)
+![Screenshot 2026-09-13 at 22.27.07](/assets/img/wannagame-recruit-2026/10_Sy9GWr4YGe.png)
 thì mình thấy nó đã thêm tài khoản admin, nên cách tạo tài khoản với username admin sẽ không hoạt động, nên mình sẽ chuyển sang hướng exploit khác.
 **shout out to anh winky**, sau một hồi mình ngồi tìm hoài không ra thì a có cho mình hint và hướng để solve bài này(trong lúc giải đang diễn ra).
 a winky có test cho mình 2 đoạn code như này
@@ -195,7 +195,7 @@ export function dashboardRoutes(app: Elysia) {
 
 
 ngoải ra còn phải bypass qua được phần `verifyToken`
-![image](https://hackmd.io/_uploads/rJTS1aVKGl.png)
+![image](/assets/img/wannagame-recruit-2026/11_rJTS1aVKGl.png)
 thì a winky cũng có gợi ý mình thử đọc qua cách mà hàm `verify` trong jwt hoạt động (vì hàm `verifyToken` hoạt động dựa vào hàm `verify`).
 Thì mình cũng có mò vào `app/node_modules/jsonwebtoken/verify.js` (trước đó các bạn nhớ `cd app` rồi chạy `npm install`)
 theo mình nghĩ, để bypass quá khúc này thì mình sẽ dùng đến một kỹ thuật khá phổ biến đó chỉnh là **algorithm confusion** [https://portswigger.net/web-security/jwt/algorithm-confusion
@@ -322,7 +322,7 @@ console.log(token1);
 console.log(token2);
 ```
 
-![Screenshot 2026-09-14 at 23.10.37](https://hackmd.io/_uploads/Skohh5SYzx.png)
+![Screenshot 2026-09-14 at 23.10.37](/assets/img/wannagame-recruit-2026/12_Skohh5SYzx.png)
 
 # **Hachimi revenge fixed**
 
@@ -344,7 +344,7 @@ diff -ru --color hachimi_fixed/app/src/routes/admin.tsx hachimi_revenge_fixed/ap
 ```
 thì cái này cũng giống như bài hachimi và hachimi revenge ở trên, mình cũng đã có giải thích ở phía trên luôn rồi.
 
-![Screenshot 2026-09-14 at 23.22.26](https://hackmd.io/_uploads/S1Qf-oHtfl.png)
+![Screenshot 2026-09-14 at 23.22.26](/assets/img/wannagame-recruit-2026/13_S1Qf-oHtfl.png)
 (hachimi revenge fixed)
 
 **Cảm ơn các bạn vì đã đọc!!!**
