@@ -1,4 +1,145 @@
 ---
-layout: home
-# Index page
+layout: portfolio
+title: vivixect0r · Portfolio
+description: CTF writeups, web security notes, and bug hunting profiles from Hoang Tran Duy Huy, an Information Security student at UIT.
 ---
+{% assign profile = site.data.portfolio %}
+{% assign blog = site.data.writing | where: 'title', 'Blog' | first %}
+{% assign github = site.social.links | where_exp: 'url', "url contains 'github.com/'" | first %}
+{% assign linkedin = site.social.links | where_exp: 'url', "url contains 'linkedin.com/'" | first %}
+<main class="portfolio">
+  <div class="profile">
+    <header>
+      <div class="avatar-frame">
+        <img src="{% include media-url.html src=site.avatar %}" alt="{{ profile.handle | escape }}’s avatar" width="128" height="128">
+      </div>
+      <h1>{{ profile.handle | escape }}</h1>
+      <p class="real-name">{{ site.social.name | escape }}</p>
+      <p class="role">{{ profile.role | escape }}</p>
+      <div class="contacts">
+        {% if github %}<a href="{{ github }}" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>{% endif %}
+        {% if linkedin %}<a href="{{ linkedin }}" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>{% endif %}
+        <button type="button" id="copy-email" aria-label="Copy email" title="Copy email" data-email="{{ site.social.email | escape }}" hidden><i class="fa-regular fa-envelope" aria-hidden="true"></i></button>
+        <noscript><a href="mailto:{{ site.social.email | escape }}" aria-label="Email"><i class="fa-regular fa-envelope" aria-hidden="true"></i></a></noscript>
+        <span id="email-status" role="status"></span>
+      </div>
+    </header>
+
+    <section aria-labelledby="about-heading">
+      <h2 id="about-heading">About</h2>
+      <p>{{ profile.about | escape }}</p>
+      <nav class="profile-nav" aria-label="Explore">
+        <a class="primary-link" href="{{ blog.url | relative_url }}">{{ blog.title }} <span aria-hidden="true">→</span></a>
+        <a href="{{ '/bug-hunting/' | relative_url }}">Bug Hunting <span aria-hidden="true">→</span></a>
+      </nav>
+    </section>
+
+    <div class="controls">
+      <button id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" hidden>
+        <i class="fa-regular fa-moon" aria-hidden="true"></i> Dark theme
+      </button>
+      <button id="commands-open" type="button" aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K" title="Open commands (Ctrl / ⌘ + K)" hidden>
+        <span class="command-icon" aria-hidden="true">⌘</span> Commands
+      </button>
+    </div>
+  </div>
+
+  <div class="details">
+    <section id="writing" tabindex="-1" aria-labelledby="featured-heading">
+      <h2 id="featured-heading">Challenges &amp; Writing</h2>
+      <div class="featured-grid">
+        <div class="featured-card">
+          <div class="card-meta">
+            <i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i>
+            <span>Coming later</span>
+          </div>
+          <h3>Challenge by me</h3>
+        </div>
+        {% for section in site.data.writing %}
+          <a class="featured-card" href="{{ section.url | relative_url }}">
+            <div class="card-meta">
+              <i class="{{ section.icon }}" aria-hidden="true"></i>
+              <span class="arrow" aria-hidden="true">→</span>
+            </div>
+            <h3>{{ section.title | escape }}</h3>
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section aria-labelledby="skills-heading">
+      <h2 id="skills-heading">Skills</h2>
+      <ul class="skills" role="list">
+        {% for skill in profile.skills %}<li>{{ skill | escape }}</li>{% endfor %}
+      </ul>
+    </section>
+
+    <section aria-labelledby="hunting-heading">
+      <h2 id="hunting-heading">Bug Hunting</h2>
+      <ul class="hunting-profiles" role="list">
+        {% for platform in profile.bug_hunting %}
+          <li><a href="{{ platform.url | escape }}">
+            <span class="platform">{{ platform.name | escape }}</span>
+            <span class="handle">{{ profile.handle | escape }}</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a></li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section aria-labelledby="education-heading">
+      <h2 id="education-heading">Education</h2>
+      <div class="education">
+        <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+        <div><h3>University of Information Technology (UIT)</h3><p>Information Security</p></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="experience-heading">
+      <h2 id="experience-heading">Experience</h2>
+      {% if profile.experience.size > 0 %}
+        <ol class="timeline">
+          {% for entry in profile.experience %}
+            {% assign url = entry.url | strip %}
+            {% assign description = entry.description | strip %}
+            <li>
+              <span class="timeline-date">{{ entry.period | escape }}</span>
+              <div class="timeline-entry">
+                <h3>{% if url != empty %}<a href="{{ url | relative_url | escape }}">{{ entry.title | escape }}</a>{% else %}{{ entry.title | escape }}{% endif %}</h3>
+                {% if description != empty %}<p>{{ description | escape }}</p>{% endif %}
+              </div>
+            </li>
+          {% endfor %}
+        </ol>
+      {% endif %}
+    </section>
+
+    <section aria-labelledby="recent-heading">
+      <h2 id="recent-heading">Recent Writing</h2>
+      <ol class="timeline">
+        {% for post in site.posts limit: 3 %}
+          <li>
+            <time class="timeline-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+            <div class="timeline-entry"><h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3></div>
+          </li>
+        {% endfor %}
+      </ol>
+    </section>
+  </div>
+</main>
+
+<dialog id="commands-dialog" aria-labelledby="commands-title">
+  <div class="dialog-heading">
+    <h2 id="commands-title">Commands</h2>
+    <button type="button" id="commands-close" aria-label="Close commands">×</button>
+  </div>
+  <input id="commands-filter" type="search" aria-label="Filter commands" placeholder="Find a destination…" autocomplete="off">
+  <ul id="commands-list">
+    {% for section in site.data.writing %}<li><a href="{{ section.url | relative_url }}">{{ section.title | escape }}</a></li>{% endfor %}
+    <li><a href="{{ '/bug-hunting/' | relative_url }}">Bug Hunting</a></li>
+    {% if github %}<li><a href="{{ github }}">GitHub</a></li>{% endif %}
+    {% if linkedin %}<li><a href="{{ linkedin }}">LinkedIn</a></li>{% endif %}
+    {% for platform in profile.bug_hunting %}<li><a href="{{ platform.url | escape }}">{{ platform.name | escape }}</a></li>{% endfor %}
+  </ul>
+  <p id="commands-empty" role="status" hidden>No matching commands.</p>
+</dialog>

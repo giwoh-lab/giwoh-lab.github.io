@@ -1,5 +1,6 @@
 ---
 title: WannaGame Recruit 2026
+categories: [CTF Writeup]
 tags: [CTF]
 
 ---

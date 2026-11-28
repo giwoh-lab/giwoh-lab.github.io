@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: site.alt_lang | default: site.lang }}"{% if site.theme_mode == 'light' or site.theme_mode == 'dark' %} data-bs-theme="{{ site.theme_mode }}"{% endif %}>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% seo %}
+    {% include_cached favicons.html %}
+    <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | relative_url }}">
+    <script src="{{ '/assets/js/dist/theme.min.js' | relative_url }}"></script>
+    <link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url }}">
+    {% include origin-type.html %}
+    <link rel="stylesheet" href="{{ site.data.origin[type].fontawesome.css | relative_url }}">
+    <script src="{{ '/assets/js/portfolio.js' | relative_url }}" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#writing">Skip to challenges and writing</a>
+    {{ content }}
+  </body>
+</html>

@@ -1,0 +1,23 @@
+handle: vivixect0r
+role: Information Security student at UIT
+about: I study how web applications break. This is where I keep my CTF writeups, web security notes, and bug hunting research.
+
+skills:
+  - Web security
+  - PHP
+  - JavaScript
+  - Python
+  - SQL
+
+bug_hunting:
+  - name: HackerOne
+    url: https://hackerone.com/vivixect0r?type=user
+  - name: Intigriti
+    url: https://app.intigriti.com/researcher/profile/vivixect0r
+
+# Replace [] with a list in display order, as shown below.
+experience: []
+#   - period: "2026 – Present"
+#     title: "..."
+#     description: "..."  # optional
+#     url: "..."          # optional

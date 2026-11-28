@@ -1,7 +1,7 @@
 ---
 title: "Hello World: The Art of Breaking Things"
 date: 2025-12-09 12:00:00 +0700
-categories: [Introduction]
+categories: [Blog, Introduction]
 tags: [personal, anime, philosophy]
 image:
   path: /assets/img/introduction/Kousei_and_Kaori~Shigatsu_wa_Kimi_no_Uso.jpeg

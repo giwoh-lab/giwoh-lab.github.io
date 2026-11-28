@@ -8,8 +8,9 @@ description: Hoang Tran Duy Huy's bug bounty profiles and web security writing.
 
 I'm Hoang Tran Duy Huy, an Information Security student at UIT. I use the handle **vivixect0r** for bug hunting.
 
-- [HackerOne · vivixect0r](https://hackerone.com/vivixect0r?type=user)
-- [Intigriti · vivixect0r](https://app.intigriti.com/researcher/profile/vivixect0r)
+{% for platform in site.data.portfolio.bug_hunting -%}
+- [{{ platform.name }} · {{ site.data.portfolio.handle }}]({{ platform.url }})
+{% endfor %}
 
 {% assign research_posts = site.categories['Bug Hunting'] %}
 {% if research_posts and research_posts.size > 0 %}

@@ -1,0 +1,8 @@
+- title: Writeup
+  url: /writeup/
+  category: CTF Writeup
+  icon: fa-regular fa-file-lines
+- title: Blog
+  url: /blog/
+  category: Blog
+  icon: fa-solid fa-book-open
