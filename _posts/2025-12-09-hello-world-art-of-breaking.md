@@ -10,20 +10,13 @@ image:
 
 ## Welcome
 
-My name is **Fried**, though in the CTF trenches, I go by **Vivisect0r**. I am currently a university fresher with a singular focus: offensive security and penetration testing.
-
-This website is my digital notebook. It’s where I will document my journey into the world of cybersecurity. You will find CTF writeups (TryHackMe/HackTheBox), explorations of web vulnerabilities, and my attempts to understand how systems work by taking them apart.
-
-### Why "Vivisect0r"?
-Because to truly understand a living network, you have to examine its internal structures, find the weak points, and see what makes it tick.
+My name is **Hoang**, though in the CTF trenches, I go by **Vivisect0r**. I currently focus: offensive security and penetration testing.
 
 ---
 
 ## The Sound of Perseverance
 
-You might be wondering about the imagery on this blog.
-
-When I'm not staring at a terminal or debugging Python scripts, my escape is anime. My absolute favorite is **Your Lie in April** (*Shigatsu wa Kimi no Uso*).
+My absolute favorite anime is **Your Lie in April** (*Shigatsu wa Kimi no Uso*).
 
 ![Kaori playing the violin](/assets/img/introduction/kaori-violin.jpg)
 _The vibrant world of Your Lie in April._
