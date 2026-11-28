@@ -8,7 +8,7 @@ render_with_liquid: false
 
 # Ultimate PHP
 ![Description](assets/img/fortid-ultimate-php/description.png)
-[challenge.zip](assets/files/ultimatephp.zip)
+[challenge.zip](/assets/files/ultimatephp.zip)
 
 At the start page, we can pass a `manual` parameter to load a file from the server, but the code has some protections: we cannot use the `php://` scheme, and the file extension must be `.php`. I tried some tricks, such as inserting a null byte or using path traversal, but neither worked.
 
