@@ -28,7 +28,7 @@ if (($_GET['access_level'] ?? '') !== 'administrator') {
 }
 ```
 
-[[https://github.com/symfony/symfony/issues/9009]]
+[Symfony issue #9009](https://github.com/symfony/symfony/issues/9009)
 
 In PHP, we can use `.` instead of `_` in parameter names, so I just need to add `&access.level=administrator` to bypass this check.
 
@@ -63,7 +63,7 @@ if (!hash_equals($primaryHash, $backupHash)) {
 
 This may be too tricky. To bypass it, we need to find two different values with the same data type that produce the same hash. [SHA-256 collisions are very rare.](https://crypto.stackexchange.com/questions/47809/why-havent-any-sha-256-collisions-been-found-yet)
 
-https://www.php.net/manual/en/language.variables.external.php
+[PHP manual: Variables From External Sources](https://www.php.net/manual/en/language.variables.external.php)
 
 From this documentation, we can see that this code accepts any data type. What about arrays?
 
@@ -131,13 +131,13 @@ We need to understand some comparison operators in PHP:
 
 `==`: equal
 
-[[https://www.php.net/manual/en/language.operators.comparison.php]]
+[PHP manual: Comparison Operators](https://www.php.net/manual/en/language.operators.comparison.php)
 
-[[https://www.php.net/manual/en/types.comparisons.php]]
+[PHP manual: PHP type comparison tables](https://www.php.net/manual/en/types.comparisons.php)
 
 From these docs, we can see that `0 == "0"`. But in this case, both values are strings...
 
-[[https://medium.com/@huzefa0x01/authentication-bypass-via-php-loose-comparison-exploiting-type-juggling-in-a-password-reset-flow-32cf196b6ce0]]
+[Case study: PHP loose comparison in a password reset flow](https://medium.com/@huzefa0x01/authentication-bypass-via-php-loose-comparison-exploiting-type-juggling-in-a-password-reset-flow-32cf196b6ce0)
 
 In short, if an MD5 hash or a string starts with `0e` followed only by digits, PHP interprets it as `0 * 10^n`, which evaluates to `0.0` as a float. So it is converted to a number. The bypass is to find a code whose MD5 and SHA-256 hashes both start with `0e` followed only by digits.
 
