@@ -15,7 +15,7 @@ In a world without internet, information has a new price. One secret. One look. 
 
 The flag lives in a SQLite `secrets` table, readable only through `/bartender` on an **internal** Flask service (`127.0.0.1:5000`) that requires a JWT signed with `os.urandom(32).hex()`.
 
-[Offlinea on Hack The Box](https://app.hackthebox.com/challenges/Offlinea) · [Download Source Code (web_offlinea.zip)](/assets/files/web_offlinea.zip)
+[Offlinea on Hack The Box](https://app.hackthebox.com/challenges/Offlinea)
 
 ## gate 0x01 — `bartender.php`
 
