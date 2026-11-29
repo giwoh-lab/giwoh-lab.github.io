@@ -81,7 +81,7 @@ Mới đầu đọc qua thì mình thấy bài này và bài hachimi y chang nha
 > `Object.hasOwn(object, property)`
 > * Trả về true: Nếu thuộc tính đó do chính object sở hữu trực tiếp.
 > * Trả về false: Nếu thuộc tính không tồn tại, hoặc là thuộc tính kế thừa từ prototype.
-[https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/hasOwn](https://)
+<https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/hasOwn>
 
 Điểm khác biệt duy nhất là ở bài Hachimi trước, server chỉ kiểm tra lỏng lẻo `payload.username === "admin"`. Còn ở Hachimi Revenge, server thêm điều kiện Object.hasOwn(payload, 'username') để đảm bảo thuộc tính username phải thuộc về chính đối tượng payload chứ không phải được kế thừa từ prototype
 
@@ -94,15 +94,15 @@ Theo mình nghĩ, ở bài này tác giả tưởng rằng ở bài Hachimi, ng�
 
 # **README**
 ![Screenshot 2026-09-13 at 08.28.46](https://hackmd.io/_uploads/S1wv3d7tGe.png)
-[https://www.youtube.com/watch?v=MJXCseh9sns](https://)
+<https://www.youtube.com/watch?v=MJXCseh9sns>
 challenge này cho mình 1 cái link yt như trên và kêu mình tìm gì đó. Khi mình bấm vào xem thì được một video với mã QR thay đổi liên tục.
 Khi nhìn thấy đó là QR thứ mình nghĩ duy nhất đến chính là scan nó, nhưng mà nó thay đổi quá nhanh, mình có thử pause lại một đoạn để scan thử nhưng không ra gì cả (mình có thử tăng chất lượng video lên rồi nhưng vẫn không được).
 Sau đó mình lên gg search 1 số từ khoá như sau: `scan qr code change constantly`, `scan constant loop qr code`, `endless stream of animated QR codes`,...
 sau một hồi tìm kiếm thì mình tìm được video khá giống ở trên instagram
-[https://www.instagram.com/p/Dbi6JAPDz5o/](https://)
+<https://www.instagram.com/p/Dbi6JAPDz5o/>
 thì tác giả có cho mình trang github này:
-[https://github.com/bashalarmistalt/decimen-optical-transfer/](https://)
-vào đây thì sẽ cho mình thử một trang web: [https://decimen.app/](https://)
+<https://github.com/bashalarmistalt/decimen-optical-transfer/>
+vào đây thì sẽ cho mình thử một trang web: <https://decimen.app/>
 sau đó mình dùng điện thoại vào trang web này rồi vào receive để scan.
 
 sau khi scan xong thì mình sẽ nhận được tấm ảnh như sau
@@ -139,7 +139,7 @@ a winky có test cho mình 2 đoạn code như này
 > [].__proto__.__proto__
 [Object: null prototype] { test: 'from prototype' }
 ```
-[https://portswigger.net/web-security/prototype-pollution/server-side](https://)
+<https://portswigger.net/web-security/prototype-pollution/server-side>
 điều này có nghĩa là mọi kiểu dữ liệu trong js đều được kế thừa `[Object: null prototype]` 
 nếu các bạn add thêm 1 `.__proto__` thì các bạn sẽ nhận được `null`. Vậy nên mọi kiểu dữ liệu đề được xuất phát từ `null`
 `null` -> `[Object: null prototype]` --> `{}` --> `data type`
@@ -168,8 +168,8 @@ node_modules/elysia
 
 trong trang web này có 1 critical severity vulnerability
 thì mình có bấm vào link github để xem thử lỗi đó và thấy nó được chấm điểm tận **9.1/10**
-[https://github.com/advisories/GHSA-hxj9-33pp-j2cc](https://)
-[https://github.com/advisories/GHSA-8vch-m3f4-q8jf](https://)
+<https://github.com/advisories/GHSA-hxj9-33pp-j2cc>
+<https://github.com/advisories/GHSA-8vch-m3f4-q8jf>
 theo mình hiểu về mấy lỗ hổng này thì
 
 Khi một trang có guard(có thể hiểu đơn giản là nó giống như  một bộ lọc áp dụng chung cho một nhóm các route nằm sau nó) sử dụng `standalone schema` kết hợp với schema của chính trang đó, hàm `mergeDeep` của Elysia (phiên bản < 1.4.17) sẽ gộp hai kết quả validate mà không lọc bỏ key `__proto__`!
@@ -199,8 +199,7 @@ ngoải ra còn phải bypass qua được phần `verifyToken`
 ![image](https://hackmd.io/_uploads/rJTS1aVKGl.png)
 thì a winky cũng có gợi ý mình thử đọc qua cách mà hàm `verify` trong jwt hoạt động (vì hàm `verifyToken` hoạt động dựa vào hàm `verify`).
 Thì mình cũng có mò vào `app/node_modules/jsonwebtoken/verify.js` (trước đó các bạn nhớ `cd app` rồi chạy `npm install`)
-theo mình nghĩ, để bypass quá khúc này thì mình sẽ dùng đến một kỹ thuật khá phổ biến đó chỉnh là **algorithm confusion** [https://portswigger.net/web-security/jwt/algorithm-confusion
-](https://)
+theo mình nghĩ, để bypass quá khúc này thì mình sẽ dùng đến một kỹ thuật khá phổ biến đó chỉnh là **algorithm confusion** <https://portswigger.net/web-security/jwt/algorithm-confusion>
 
 đọc trong file `verify.js` từ dòng 120-130:
 ``` js
@@ -222,7 +221,7 @@ if (secretOrPublicKey != null && !(secretOrPublicKey instanceof KeyObject)) {
 }
 ```
 từ đây thì mình mới nghĩ ra một ý, vì người ta sử dụng try và catch nên mình sẽ tận dụng bằng cách làm cho `createPublicKey` bị lỗi, thư viện sẽ nhảy vào khối catch và coi chuỗi Public Key này như một Secret Key đối xứng (Symmetric Secret Key) của thuật toán HS256. Khi đó, ta có thể dùng chính chuỗi Public Key công khai này làm Secret Key để tự ký token với thuật toán HS256 mà server vẫn xác thực thành công.
-Sau khi tìm hiểu thì mình thấy trang web này [https://algoinsight.io/answers/node-crypto-createpublickey](https://). `createPublicKey` này chỉ hỗ trợ một số định dạng như pem, pkcs8,jwk. Nên chúng ta có thể chọn một format bất kì khác. Mình thấy trong code có gợi ý sẵn một vài cái:
+Sau khi tìm hiểu thì mình thấy trang web này <https://algoinsight.io/answers/node-crypto-createpublickey>. `createPublicKey` này chỉ hỗ trợ một số định dạng như pem, pkcs8,jwk. Nên chúng ta có thể chọn một format bất kì khác. Mình thấy trong code có gợi ý sẵn một vài cái:
 ``` js
 export function parseKey(
   type: "private" | "public",
@@ -246,7 +245,7 @@ sau đó thì nó sẽ gây ra lỗi ở hàm `createPublicKey` rồi sử dụn
 
 Tới đây thì gần như đã xong rồi, bây giờ ta chỉ cần sign token mà do mình tự tạo ra với alg: HS256 và username: admin.
 
-tiếp theo chúng ta sẽ đến phần là **public key ở đâu ra?** mình có thử tạo tài khoản rồi lấy token đó verify bằng `key.pub` trong source code nhưng mà không được nên mình có search để tìm hiểu về `how to find public key of server` hoặc là tương tự vậy, thì mình có thấy 1 repo [https://github.com/FlorianPicca/JWT-Key-Recovery](https://). Tool này giúp mình có thể recover public key từ 2 signed jwt, sau đó mình có thử dùng thì đúng là nó hoạt động thật
+tiếp theo chúng ta sẽ đến phần là **public key ở đâu ra?** mình có thử tạo tài khoản rồi lấy token đó verify bằng `key.pub` trong source code nhưng mà không được nên mình có search để tìm hiểu về `how to find public key of server` hoặc là tương tự vậy, thì mình có thấy 1 repo <https://github.com/FlorianPicca/JWT-Key-Recovery>. Tool này giúp mình có thể recover public key từ 2 signed jwt, sau đó mình có thử dùng thì đúng là nó hoạt động thật
 
 ``` terminal
 mac@Macs-MacBook-Pro JWT-Key-Recovery % ./recover.py eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjMsInVzZXJuYW1lIjoiYiIsImlhdCI6MTc4OTQwMDU0NCwiZXhwIjoxNzg5NDA0MTQ0fQ.yocNOTVvLAPH6oU0WsXp5oOW5CRAesnpBsFNGSuQ8ZzYu2hLe9x3eAG7xqg8EYyCTXftTzVFrU5jtncaAc2r4A eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjIsInVzZXJuYW1lIjoiYSIsImlhdCI6MTc4OTM5OTg2NSwiZXhwIjoxNzg5NDAzNDY1fQ.m8wEn_EcD1LjJ4MyzVpbnNMPcU7QyCvD3U1TfEMmjm8-WLe7WkPobtsuWxYonVkUFw4DxHErwcp8wOdIeTADTQ

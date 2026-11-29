@@ -6,7 +6,7 @@ tags: [FortID, PHP, Type Juggling, Deserialization]
 render_with_liquid: false
 ---
 # Ultimate PHP
-![[description.png]]
+![description.png](/assets/img/fortid-ultimate-php/description.png)
 
 At the start page, we can pass a `manual` parameter to load a file from the server, but the code has some protections: we cannot use the `php://` scheme, and the file extension must be `.php`. I tried some tricks, such as inserting a null byte or using path traversal, but neither worked.
 
@@ -26,7 +26,7 @@ if (($_GET['access_level'] ?? '') !== 'administrator') {
 }
 ```
 
-[[https://github.com/symfony/symfony/issues/9009]]
+<https://github.com/symfony/symfony/issues/9009>
 
 In PHP, we can use `.` instead of `_` in parameter names, so I just need to add `&access.level=administrator` to bypass this check.
 
@@ -129,13 +129,13 @@ We need to understand some comparison operators in PHP:
 
 `==`: equal
 
-[[https://www.php.net/manual/en/language.operators.comparison.php]]
+<https://www.php.net/manual/en/language.operators.comparison.php>
 
-[[https://www.php.net/manual/en/types.comparisons.php]]
+<https://www.php.net/manual/en/types.comparisons.php>
 
 From these docs, we can see that `0 == "0"`. But in this case, both values are strings...
 
-[[https://medium.com/@huzefa0x01/authentication-bypass-via-php-loose-comparison-exploiting-type-juggling-in-a-password-reset-flow-32cf196b6ce0]]
+<https://medium.com/@huzefa0x01/authentication-bypass-via-php-loose-comparison-exploiting-type-juggling-in-a-password-reset-flow-32cf196b6ce0>
 
 In short, if an MD5 hash or a string starts with `0e` followed only by digits, PHP interprets it as `0 * 10^n`, which evaluates to `0.0` as a float. So it is converted to a number. The bypass is to find a code whose MD5 and SHA-256 hashes both start with `0e` followed only by digits.
 
@@ -298,4 +298,4 @@ Then Base64-encode the serialized `$profile`:
 
 `GET /?access.level=administrator&primary[]=&backup[]=0&code=59036305&profile=TzoxNToiTWlncmF0ZWRQcm9maWxlIjoxOntzOjExOiJkaXNwbGF5TmFtZSI7TzoxNDoiTGVnYWN5VGVtcGxhdGUiOjE6e3M6ODoidGVtcGxhdGUiO3M6NTA6Ii4uLy4uLy4uLy4uLy4uLy4uLy4uLy4uLy4uLy4uLy4uLy4uLy4uLy4uL3RtcC9mbGFnIjt9fQ==`
 
-![[flag.png]]
+![flag.png](/assets/img/fortid-ultimate-php/flag.png)

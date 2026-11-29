@@ -92,15 +92,15 @@ One more good point: `set transaction` without `global` or `session` only applie
 ### Boolean oracle
 
 payload: `serializable; SELECT IF((CONDITION), 1, (SELECT table_name FROM information_schema.tables))`
-![[Screenshot 2026-11-24 at 21.31.08.png]]
-![[Screenshot 2026-11-24 at 21.31.37.png]]
+![Screenshot 2026-11-24 at 21.31.08.png](/assets/img/dreamhack-forecast/Screenshot%202026-11-24%20at%2021.31.08.png)
+![Screenshot 2026-11-24 at 21.31.37.png](/assets/img/dreamhack-forecast/Screenshot%202026-11-24%20at%2021.31.37.png)
 If the condition is true, the server answers `{"ok":true}`. If the condition is false, the subquery returns more than one row, so the query fails and the server answers `Failed query: set transaction isolation level serializable; SELECT IF(...)`. So I have a boolean oracle for blind SQL injection.
 
 ### Change my role to operator
 
 So I can make use of this vulnerability to change my account's role. I set the role of my account to operator.
 payload: `serializable; UPDATE accounts SET role='operator' WHERE id=3`
-![[Screenshot 2026-11-24 at 21.45.58.png]]
+![Screenshot 2026-11-24 at 21.45.58.png](/assets/img/dreamhack-forecast/Screenshot%202026-11-24%20at%2021.45.58.png)
 (`id` is taken from `GET /me`)
 The role is read from the database on every request, so my old token becomes an operator token right away. I don't need to log in again.
 
@@ -108,7 +108,7 @@ The role is read from the database on every request, so my old token becomes an 
 
 At first, I intended to dump the data of `flag.txt` using the blind SQL injection technique.
 So I tried to load the flag's value into the `sessions` table to make it easy to dump data.
-![[Screenshot 2026-11-25 at 19.33.41.png]]
+![Screenshot 2026-11-25 at 19.33.41.png](/assets/img/dreamhack-forecast/Screenshot%202026-11-25%20at%2019.33.41.png)
 It doesn't work. The statement runs, but MariaDB answers `Skipped: 1`, so no row is inserted: `LOAD DATA` only fills the `token` column, while `sessions.account_id` is `NOT NULL` and has a foreign key to `accounts(id)`.
 
 ## gate 0x02 — From migration runner to file read
@@ -249,7 +249,7 @@ The content of the `.sql` file is executed with `sql.raw(stmt)`, so if the conte
 How to read the file `/flag.txt`?
 
 I found a great attack that uses symbolic links in the operating system and file compression.
- [zip symlink attack](http://blogs.night-wolf.io/zip-symlink-attack)
+ [zip symlink attack](https://blogs.night-wolf.io/zip-symlink-attack)
  [hackmd note](https://hackmd.io/@Nightcore/H1TtxG9YT)
  If we upload a `.sql` file which is a symbolic link to `/flag.txt` -> the content of the `.sql` file is the content of `/flag.txt`.
  `tar` keeps the symlink entry when it extracts, and `readMigrationFiles()` uses `fs.readFileSync()`, which follows the link.
@@ -310,5 +310,5 @@ At the end, `POST /admin/deploy-release` to get the `flag`. The response is a 50
 
 ## Flag
 
-![[Screenshot 2026-11-25 at 14.43.53.png]]
+![Screenshot 2026-11-25 at 14.43.53.png](/assets/img/dreamhack-forecast/Screenshot%202026-11-25%20at%2014.43.53.png)
 `flag = DH{K3pXm9vQ2rT8nJyL5wHb4FcZsA7gPdM6eR1uVqN0xBiYoCk:BGXE66J4suOqFuDLX43Rvg==}`
