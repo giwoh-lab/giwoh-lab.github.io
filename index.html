@@ -97,6 +97,10 @@ description: CTF writeups, web security notes, and bug hunting profiles from Hoa
 
     <section aria-labelledby="experience-heading">
       <h2 id="experience-heading">Experience</h2>
+      {% assign writeups = site.categories['CTF Writeup'] | where_exp: 'post', 'post.hidden != true' %}
+      {% if writeups.size > 0 %}
+        <p>Published <a href="{{ '/writeup/' | relative_url }}">{{ writeups.size }} CTF writeup{% if writeups.size != 1 %}s{% endif %}</a> covering competition and practice challenges since {{ writeups.last.date | date: "%b %Y" }}.</p>
+      {% endif %}
       {% if profile.experience.size > 0 %}
         <ol class="timeline">
           {% for entry in profile.experience %}
@@ -112,19 +116,23 @@ description: CTF writeups, web security notes, and bug hunting profiles from Hoa
           {% endfor %}
         </ol>
       {% endif %}
+      <div class="ctf-results">
+        <table>
+          <caption>CTF competition results</caption>
+          <thead><tr><th scope="col">Dates (UTC)</th><th scope="col">Event</th><th scope="col">Place</th><th scope="col">CTF points</th><th scope="col">Rating points</th></tr></thead>
+          <tbody>
+            {% for result in site.data.ctf_results %}
+              <tr>
+                <td>{{ result.dates }}</td>
+                <th scope="row"><a href="{{ result.url }}">{{ result.event | escape }}</a></th>
+                <td>{{ result.place }}</td><td>{{ result.points }}</td><td>{{ result.rating }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
     </section>
 
-    <section aria-labelledby="recent-heading">
-      <h2 id="recent-heading">Recent Writing</h2>
-      <ol class="timeline">
-        {% for post in site.posts limit: 3 %}
-          <li>
-            <time class="timeline-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
-            <div class="timeline-entry"><h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3></div>
-          </li>
-        {% endfor %}
-      </ol>
-    </section>
   </div>
 </main>
 

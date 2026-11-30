@@ -15,9 +15,10 @@ bug_hunting:
   - name: Intigriti
     url: https://app.intigriti.com/researcher/profile/vivixect0r
 
-# Replace [] with a list in display order, as shown below.
-experience: []
-#   - period: "2026 – Present"
-#     title: "..."
-#     description: "..."  # optional
-#     url: "..."          # optional
+experience:
+  - period: "2025–2026"
+    title: CTF competitions
+    description: Wrote up challenges from LakeCTF Quals, WannaGame Recruit, and FortID CTF.
+  - period: "2026"
+    title: Web security practice
+    description: Documented Hack The Box and DreamHack challenges and studied JavaScript prototype pollution.
