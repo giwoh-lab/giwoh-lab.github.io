@@ -101,8 +101,16 @@ description: CTF writeups, web security notes, and bug hunting profiles from Hoa
       {% if writeups.size > 0 %}
         <p>Published <a href="{{ '/writeup/' | relative_url }}">{{ writeups.size }} CTF writeup{% if writeups.size != 1 %}s{% endif %}</a> covering competition and practice challenges since {{ writeups.last.date | date: "%b %Y" }}.</p>
       {% endif %}
-      {% if profile.experience.size > 0 %}
-        <ol class="timeline">
+      <ol class="timeline experience-timeline">
+        {% for result in site.data.ctf_results %}
+          <li>
+            <span class="timeline-date">{{ result.dates }} UTC</span>
+            <div class="timeline-entry">
+              <h3><a href="{{ result.url | escape }}">{{ result.event | escape }}</a></h3>
+              <p>Rank #{{ result.place }} · {{ result.points }} CTF points · {{ result.rating }} rating points</p>
+            </div>
+          </li>
+        {% endfor %}
           {% for entry in profile.experience %}
             {% assign url = entry.url | strip %}
             {% assign description = entry.description | strip %}
@@ -114,23 +122,7 @@ description: CTF writeups, web security notes, and bug hunting profiles from Hoa
               </div>
             </li>
           {% endfor %}
-        </ol>
-      {% endif %}
-      <div class="ctf-results">
-        <table>
-          <caption>CTF competition results</caption>
-          <thead><tr><th scope="col">Dates (UTC)</th><th scope="col">Event</th><th scope="col">Place</th><th scope="col">CTF points</th><th scope="col">Rating points</th></tr></thead>
-          <tbody>
-            {% for result in site.data.ctf_results %}
-              <tr>
-                <td>{{ result.dates }}</td>
-                <th scope="row"><a href="{{ result.url }}">{{ result.event | escape }}</a></th>
-                <td>{{ result.place }}</td><td>{{ result.points }}</td><td>{{ result.rating }}</td>
-              </tr>
-            {% endfor %}
-          </tbody>
-        </table>
-      </div>
+      </ol>
     </section>
 
   </div>
