@@ -97,31 +97,16 @@ description: CTF writeups, web security notes, and bug hunting profiles from Hoa
 
     <section aria-labelledby="experience-heading">
       <h2 id="experience-heading">Experience</h2>
-      {% assign writeups = site.categories['CTF Writeup'] | where_exp: 'post', 'post.hidden != true' %}
-      {% if writeups.size > 0 %}
-        <p>Published <a href="{{ '/writeup/' | relative_url }}">{{ writeups.size }} CTF writeup{% if writeups.size != 1 %}s{% endif %}</a> covering competition and practice challenges since {{ writeups.last.date | date: "%b %Y" }}.</p>
-      {% endif %}
       <ol class="timeline experience-timeline">
         {% for result in site.data.ctf_results %}
           <li>
-            <span class="timeline-date">{{ result.dates }} UTC</span>
+            <time class="timeline-date" datetime="{{ result.display_date }}">{{ result.display_date | date: "%d %b %Y" }}</time>
             <div class="timeline-entry">
               <h3><a href="{{ result.url | escape }}">{{ result.event | escape }}</a></h3>
-              <p>Rank #{{ result.place }} · {{ result.points }} CTF points · {{ result.rating }} rating points</p>
+              <p>Rank #{{ result.place }}</p>
             </div>
           </li>
         {% endfor %}
-          {% for entry in profile.experience %}
-            {% assign url = entry.url | strip %}
-            {% assign description = entry.description | strip %}
-            <li>
-              <span class="timeline-date">{{ entry.period | escape }}</span>
-              <div class="timeline-entry">
-                <h3>{% if url != empty %}<a href="{{ url | relative_url | escape }}">{{ entry.title | escape }}</a>{% else %}{{ entry.title | escape }}{% endif %}</h3>
-                {% if description != empty %}<p>{{ description | escape }}</p>{% endif %}
-              </div>
-            </li>
-          {% endfor %}
       </ol>
     </section>
 
