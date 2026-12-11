@@ -103,7 +103,7 @@ description: CTF writeups, web security notes, and bug hunting profiles from Hoa
             <time class="timeline-date" datetime="{{ result.display_date }}">{{ result.display_date | date: "%d %b %Y" }}</time>
             <div class="timeline-entry">
               <h3><a href="{{ result.url | escape }}">{{ result.event | escape }}</a></h3>
-              <p>Rank #{{ result.place }}</p>
+              <p>{% if result.award %}{{ result.award | escape }}{% else %}Rank #{{ result.place }}{% endif %}{% if result.username %} · {{ result.username | escape }}{% endif %}</p>
             </div>
           </li>
         {% endfor %}
