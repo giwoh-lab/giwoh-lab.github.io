@@ -1,3 +1,8 @@
+- event: "NSUCRYPTO 2026 Round 2 (University students)"
+  url: https://nsucrypto.nsu.ru/archive/2026/total_results/
+  display_date: "2026-12-10"
+  award: "Gold medal"
+  username: "vivixect0"
 - event: "PINK+ CTF 2026"
   url: https://ctftime.org/event/3331
   display_date: "2026-11-10"
@@ -34,11 +39,6 @@
   place: 169
   points: "323.0000"
   rating: "4.987"
-- event: "NSUCRYPTO 2026 Round 2 (University students)"
-  url: https://nsucrypto.nsu.ru/archive/2026/total_results/
-  display_date: "2026-10-19"
-  award: "Gold medal"
-  username: "vivixect0"
 - event: "CSS CTF 2026: Return of Nexus"
   url: https://ctftime.org/event/3434
   display_date: "2026-10-02"
