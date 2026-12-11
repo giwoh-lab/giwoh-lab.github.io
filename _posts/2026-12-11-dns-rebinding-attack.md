@@ -1,6 +1,6 @@
 ---
 title: "DNS Rebinding Attack"
-date: 2026-12-11 12:00:00 +0700
+date: 2026-12-11 00:00:00 +0700
 categories: [Blog, Web Security]
 tags: [DNS, DNS Rebinding, SSRF, Web Security]
 ---
